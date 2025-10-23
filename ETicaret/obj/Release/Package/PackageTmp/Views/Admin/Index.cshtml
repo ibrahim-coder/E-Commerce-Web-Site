@@ -1,0 +1,82 @@
+﻿@model List<ETicaret.Models.Siparisler>
+@{
+    ViewBag.Title = "Admin Ana Sayfa";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="d-flex">
+    <div class="flex-grow-1 p-4">
+        <h2 class="mb-4">📊 Admin Paneli</h2>
+
+        <!-- KPI Kartları -->
+        <div class="row text-center">
+            <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Satış</h5><h3>@ViewBag.ToplamSatis.ToString("C")</h3></div></div>
+            <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Sipariş</h5><h3>@ViewBag.ToplamSiparis</h3></div></div>
+            <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Müşteri</h5><h3>@ViewBag.ToplamMusteri</h3></div></div>
+            <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Stokta Ürün</h5><h3>@ViewBag.ToplamUrun</h3></div></div>
+        </div>
+
+        <!-- Aylık Satış Grafiği -->
+        <div class="card mt-4 shadow-sm p-3">
+            <h5>Aylık Satış Grafiği</h5>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <!-- Son Siparişler Tablosu -->
+        <div class="card mt-4 shadow-sm p-3">
+            <h5>Son Siparişler</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Sipariş ID</th>
+                        <th>Kullanıcı Ad</th>
+                        <th>Kullanıcı Soyad</th>
+                        <th>Toplam Tutar</th>
+                        <th>KDV</th>
+                        <th>Durum</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sip in Model.OrderByDescending(s => s.siparis_tarihi).Take(10))
+                    {
+                        <tr>
+                            <td>@sip.siparis_id</td>
+                            <td>@sip.Kullanicilar.ad</td>
+                            <td>@sip.Kullanicilar.soyad</td>
+                            <td>@sip.toplam_tutar.ToString("C")</td>
+                            <td>@sip.kdv</td>
+                            <td>@sip.durum</td>
+                            <td>@sip.siparis_tarihi</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var aylikEtiketler = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AylikEtiketler));
+    var aylikVeri = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AylikSatis));
+
+    new Chart(document.getElementById("salesChart"), {
+        type: 'line',
+        data: {
+            labels: aylikEtiketler,
+            datasets: [{
+                label: 'Aylık Satış (₺)',
+                data: aylikVeri,
+                borderColor: 'blue',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: true } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>

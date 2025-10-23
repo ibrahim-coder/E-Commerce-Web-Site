@@ -1,0 +1,129 @@
+﻿@model List<ETicaret.Models.Urun_Ozellikleri>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #prevPage {
+        left: -20px;
+    }
+
+    #nextPage {
+        right: -20px;
+    }
+</style>
+<!-- Slider / Hero Banner -->
+<div class="container my-4">
+    <div id="heroCarousel" class="carousel slide rounded-4 overflow-hidden shadow-lg" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="height: 60vh; background-image: url('../satissayfasi/resimler/indir (1).jpg'); background-size: cover; background-position: center;">
+                <div class="carousel-caption text-start">
+                    <h1>Yeni Ürünler!</h1>
+                    <p>En trend ürünler şimdi mağazamızda.</p>
+                    <a class="btn btn-lg" href="#">Hemen Al</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="height:60vh; background-image:url('indir\ \(1\).jpg'); background-size:cover; background-position:center;">
+                <div class="carousel-caption text-start">
+                    <h1>Özel İndirimler</h1>
+                    <p>Seçili ürünlerde %50'ye varan indirimler.</p>
+                    <a class="btn btn-lg" href="#">İndirimi Gör</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="height:60vh; background-image:url('https://via.placeholder.com/1600x800/ffa500/ffffff?text=Kampanya+3'); background-size:cover; background-position:center;">
+                <div class="carousel-caption text-start">
+                    <h1>Popüler Ürünler</h1>
+                    <p>En çok satan ürünleri keşfedin.</p>
+                    <a class="btn btn-lg" href="#">Keşfet</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<section class="container my-5">
+    <h2 class="mb-4 text-center">Öne Çıkan Ürünler</h2>
+
+    <div class="position-relative">
+        <div id="productCarousel" class="overflow-hidden">
+            <div class="d-flex" id="productTrack" style="transition: transform 0.5s ease; gap: 20px;">
+                @for (int i = 0; i < Model.Count; i += 4)
+                {
+                    <div class="d-flex justify-content-between flex-nowrap" style="min-width: 100%;">
+                        @for (int j = i; j < i + 4 && j < Model.Count; j++)
+                        {
+                            <div class="card" style="flex: 1 1 0; max-width: 23%;">
+                                <!-- Ürün resmi linke sarıldı -->
+                                <a href="@Url.Action("UrunDetay", "Home", new { id = Model[j].ozellik_id })">
+                                    <img src="@Model[j].Urunler.resim_url"
+                                         class="card-img-top"
+                                         style="height:200px; object-fit:cover;"
+                                         alt="@Model[j].Urunler.urun_ad">
+                                </a>
+                                <div class="card-body text-center">
+                                    <!-- Ürün adı da link oldu -->
+                                    <h5 class="card-title">
+                                        <a href="@Url.Action("UrunDetay", "Home", new { id = Model[j].ozellik_id })"
+                                           class="text-decoration-none text-dark">
+                                            @Model[j].Urunler.urun_ad
+                                        </a>
+                                    </h5>
+                                    <a href="https://www.shopier.com/neo3dfilement" class="btn btn-primary btn-sm "
+                                       data-ozellik-id="@Model[j].ozellik_id">
+                                        Sepete Ekle
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Oklar -->
+        <button id="prevPage" class="btn btn-light shadow"
+                style="position:absolute; top:50%; left:-20px; transform:translateY(-50%); z-index:10; border-radius:50%; width:40px; height:40px;">
+            &#9664;
+        </button>
+        <button id="nextPage" class="btn btn-light shadow"
+                style="position:absolute; top:50%; right:-20px; transform:translateY(-50%); z-index:10; border-radius:50%; width:40px; height:40px;">
+            &#9654;
+        </button>
+    </div>
+</section>
+
+<script>
+    const track = document.getElementById('productTrack');
+    const pages = track.children.length;
+    let currentPage = 0;
+
+    function updateButtons() {
+        document.getElementById('prevPage').disabled = currentPage === 0;
+        document.getElementById('nextPage').disabled = currentPage === pages - 1;
+    }
+
+    document.getElementById('prevPage').addEventListener('click', () => {
+        if (currentPage > 0) {
+            currentPage--;
+            track.style.transform = `translateX(-${currentPage * 100}%)`;
+            updateButtons();
+        }
+    });
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+        if (currentPage < pages - 1) {
+            currentPage++;
+            track.style.transform = `translateX(-${currentPage * 100}%)`;
+            updateButtons();
+        }
+    });
+
+    updateButtons();
+</script>

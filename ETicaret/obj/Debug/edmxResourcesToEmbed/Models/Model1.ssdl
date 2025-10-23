@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ETicaretDbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AdminGiris">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kulllanici_adi" Type="nvarchar" MaxLength="50" />
+    <Property Name="sifre" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Adresler">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kullanici_id" Type="int" Nullable="false" />
+    <Property Name="baslik" Type="nvarchar" MaxLength="50" />
+    <Property Name="adres_satir1" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="adres_satir2" Type="nvarchar" MaxLength="255" />
+    <Property Name="sehir" Type="nvarchar" MaxLength="100" />
+    <Property Name="ilce" Type="nvarchar" MaxLength="100" />
+    <Property Name="posta_kodu" Type="nvarchar" MaxLength="20" />
+    <Property Name="ulke" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Faturalar">
+    <Key>
+      <PropertyRef Name="fatura_id" />
+    </Key>
+    <Property Name="fatura_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="siparis_id" Type="bigint" />
+    <Property Name="fatura_tarihi" Type="datetime" />
+    <Property Name="fatura_no" Type="nvarchar" MaxLength="50" />
+    <Property Name="toplam_tutar" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="vergi_tutari" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="iskonto_tutari" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="fatura_adresi_id" Type="int" />
+  </EntityType>
+  <EntityType Name="Kategoriler">
+    <Key>
+      <PropertyRef Name="ktgr_id" />
+    </Key>
+    <Property Name="ktgr_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ktgr_adi" Type="nvarchar(max)" />
+    <Property Name="aciklama" Type="nvarchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Kullanicilar">
+    <Key>
+      <PropertyRef Name="kul_id" />
+    </Key>
+    <Property Name="kul_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ad" Type="nvarchar(max)" />
+    <Property Name="soyad" Type="nvarchar(max)" />
+    <Property Name="eposta" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="parola" Type="nvarchar(max)" />
+    <Property Name="olusturma_tarihi" Type="date" />
+    <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+    <Property Name="EmailConfirmToken" Type="nvarchar" MaxLength="100" />
+    <Property Name="telefon" Type="nvarchar" MaxLength="20" />
+    <Property Name="SifreResetToken" Type="nvarchar" MaxLength="200" />
+    <Property Name="SifreResetTokenExpire" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Odemeler">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="siparis_id" Type="bigint" Nullable="false" />
+    <Property Name="islem_id" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="tutar" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="odeme_yontemi" Type="nvarchar" MaxLength="50" />
+    <Property Name="odeme_durumu" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="odeme_tarihi" Type="datetime" />
+    <Property Name="odeme_referans_no" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Sepet_Urunleri">
+    <Key>
+      <PropertyRef Name="sepet_id" />
+    </Key>
+    <Property Name="sepet_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kullanici_id" Type="int" Nullable="false" />
+    <Property Name="ozellik_id" Type="int" Nullable="false" />
+    <Property Name="adet" Type="int" Nullable="false" />
+    <Property Name="eklenme_tarihi" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Siparis_Urunleri">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="siparis_id" Type="bigint" Nullable="false" />
+    <Property Name="ozellik_id" Type="int" Nullable="false" />
+    <Property Name="adet" Type="int" Nullable="false" />
+    <Property Name="fiyat" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Siparisler">
+    <Key>
+      <PropertyRef Name="siparis_id" />
+    </Key>
+    <Property Name="siparis_id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kullanici_id" Type="int" Nullable="false" />
+    <Property Name="toplam_tutar" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="durum" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="siparis_tarihi" Type="datetime" />
+    <Property Name="teslimat_adres_id" Type="int" />
+    <Property Name="fatura_adres_id" Type="int" />
+    <Property Name="kdv" Type="int" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Urun_Ozellikleri">
+    <Key>
+      <PropertyRef Name="ozellik_id" />
+    </Key>
+    <Property Name="ozellik_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="malzeme" Type="nvarchar" MaxLength="100" />
+    <Property Name="renk" Type="nvarchar" MaxLength="50" />
+    <Property Name="boyutlar" Type="nvarchar" MaxLength="100" />
+    <Property Name="stok_adet" Type="int" />
+    <Property Name="urun_id" Type="int" />
+  </EntityType>
+  <EntityType Name="Urunler">
+    <Key>
+      <PropertyRef Name="urun_id" />
+    </Key>
+    <Property Name="urun_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="urun_ad" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="aciklama" Type="nvarchar(max)" />
+    <Property Name="stok_kod" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="kategori_id" Type="int" Nullable="false" />
+    <Property Name="fiyat" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="resim_url" Type="nvarchar" MaxLength="255" />
+    <Property Name="olusturulma_tarihi" Type="datetime" />
+  </EntityType>
+  <Association Name="FK__Adresler__kullan__3A81B327">
+    <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+    <End Role="Adresler" Type="Self.Adresler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kullanicilar">
+        <PropertyRef Name="kul_id" />
+      </Principal>
+      <Dependent Role="Adresler">
+        <PropertyRef Name="kullanici_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Faturalar__sipar__5DCAEF64">
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="0..1" />
+    <End Role="Faturalar" Type="Self.Faturalar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Siparisler">
+        <PropertyRef Name="siparis_id" />
+      </Principal>
+      <Dependent Role="Faturalar">
+        <PropertyRef Name="siparis_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Sepet_Uru__kulla__3C69FB99">
+    <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+    <End Role="Sepet_Urunleri" Type="Self.Sepet_Urunleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kullanicilar">
+        <PropertyRef Name="kul_id" />
+      </Principal>
+      <Dependent Role="Sepet_Urunleri">
+        <PropertyRef Name="kullanici_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Siparis_U__ozell__3D2915A8">
+    <End Role="Urun_Ozellikleri" Type="Self.Urun_Ozellikleri" Multiplicity="1" />
+    <End Role="Siparis_Urunleri" Type="Self.Siparis_Urunleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Urun_Ozellikleri">
+        <PropertyRef Name="ozellik_id" />
+      </Principal>
+      <Dependent Role="Siparis_Urunleri">
+        <PropertyRef Name="ozellik_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Siparis_U__sipar__3C34F16F">
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="1" />
+    <End Role="Siparis_Urunleri" Type="Self.Siparis_Urunleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Siparisler">
+        <PropertyRef Name="siparis_id" />
+      </Principal>
+      <Dependent Role="Siparis_Urunleri">
+        <PropertyRef Name="siparis_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Siparisle__fatur__5441852A">
+    <End Role="Adresler" Type="Self.Adresler" Multiplicity="0..1" />
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Adresler">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Siparisler">
+        <PropertyRef Name="fatura_adres_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Siparisle__kulla__52593CB8">
+    <End Role="Kullanicilar" Type="Self.Kullanicilar" Multiplicity="1" />
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kullanicilar">
+        <PropertyRef Name="kul_id" />
+      </Principal>
+      <Dependent Role="Siparisler">
+        <PropertyRef Name="kullanici_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Siparisle__tesli__534D60F1">
+    <End Role="Adresler" Type="Self.Adresler" Multiplicity="0..1" />
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Adresler">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Siparisler">
+        <PropertyRef Name="teslimat_adres_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Urunler__kategor__4222D4EF">
+    <End Role="Kategoriler" Type="Self.Kategoriler" Multiplicity="1" />
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kategoriler">
+        <PropertyRef Name="ktgr_id" />
+      </Principal>
+      <Dependent Role="Urunler">
+        <PropertyRef Name="kategori_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Odemeler_Siparisler">
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="1" />
+    <End Role="Odemeler" Type="Self.Odemeler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Siparisler">
+        <PropertyRef Name="siparis_id" />
+      </Principal>
+      <Dependent Role="Odemeler">
+        <PropertyRef Name="siparis_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sepet_Urunleri_Urun_Ozellikleri">
+    <End Role="Urun_Ozellikleri" Type="Self.Urun_Ozellikleri" Multiplicity="1" />
+    <End Role="Sepet_Urunleri" Type="Self.Sepet_Urunleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Urun_Ozellikleri">
+        <PropertyRef Name="ozellik_id" />
+      </Principal>
+      <Dependent Role="Sepet_Urunleri">
+        <PropertyRef Name="ozellik_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Urun_Ozellikleri_Urunler">
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="0..1" />
+    <End Role="Urun_Ozellikleri" Type="Self.Urun_Ozellikleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Urunler">
+        <PropertyRef Name="urun_id" />
+      </Principal>
+      <Dependent Role="Urun_Ozellikleri">
+        <PropertyRef Name="urun_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ETicaretDbModelStoreContainer">
+    <EntitySet Name="AdminGiris" EntityType="Self.AdminGiris" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Adresler" EntityType="Self.Adresler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Faturalar" EntityType="Self.Faturalar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Kategoriler" EntityType="Self.Kategoriler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Odemeler" EntityType="Self.Odemeler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Sepet_Urunleri" EntityType="Self.Sepet_Urunleri" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Siparis_Urunleri" EntityType="Self.Siparis_Urunleri" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Siparisler" EntityType="Self.Siparisler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Urun_Ozellikleri" EntityType="Self.Urun_Ozellikleri" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Urunler" EntityType="Self.Urunler" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Adresler__kullan__3A81B327" Association="Self.FK__Adresler__kullan__3A81B327">
+      <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+      <End Role="Adresler" EntitySet="Adresler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Faturalar__sipar__5DCAEF64" Association="Self.FK__Faturalar__sipar__5DCAEF64">
+      <End Role="Siparisler" EntitySet="Siparisler" />
+      <End Role="Faturalar" EntitySet="Faturalar" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Sepet_Uru__kulla__3C69FB99" Association="Self.FK__Sepet_Uru__kulla__3C69FB99">
+      <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+      <End Role="Sepet_Urunleri" EntitySet="Sepet_Urunleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Siparis_U__ozell__3D2915A8" Association="Self.FK__Siparis_U__ozell__3D2915A8">
+      <End Role="Urun_Ozellikleri" EntitySet="Urun_Ozellikleri" />
+      <End Role="Siparis_Urunleri" EntitySet="Siparis_Urunleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Siparis_U__sipar__3C34F16F" Association="Self.FK__Siparis_U__sipar__3C34F16F">
+      <End Role="Siparisler" EntitySet="Siparisler" />
+      <End Role="Siparis_Urunleri" EntitySet="Siparis_Urunleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Siparisle__fatur__5441852A" Association="Self.FK__Siparisle__fatur__5441852A">
+      <End Role="Adresler" EntitySet="Adresler" />
+      <End Role="Siparisler" EntitySet="Siparisler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Siparisle__kulla__52593CB8" Association="Self.FK__Siparisle__kulla__52593CB8">
+      <End Role="Kullanicilar" EntitySet="Kullanicilar" />
+      <End Role="Siparisler" EntitySet="Siparisler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Siparisle__tesli__534D60F1" Association="Self.FK__Siparisle__tesli__534D60F1">
+      <End Role="Adresler" EntitySet="Adresler" />
+      <End Role="Siparisler" EntitySet="Siparisler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Urunler__kategor__4222D4EF" Association="Self.FK__Urunler__kategor__4222D4EF">
+      <End Role="Kategoriler" EntitySet="Kategoriler" />
+      <End Role="Urunler" EntitySet="Urunler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Odemeler_Siparisler" Association="Self.FK_Odemeler_Siparisler">
+      <End Role="Siparisler" EntitySet="Siparisler" />
+      <End Role="Odemeler" EntitySet="Odemeler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sepet_Urunleri_Urun_Ozellikleri" Association="Self.FK_Sepet_Urunleri_Urun_Ozellikleri">
+      <End Role="Urun_Ozellikleri" EntitySet="Urun_Ozellikleri" />
+      <End Role="Sepet_Urunleri" EntitySet="Sepet_Urunleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Urun_Ozellikleri_Urunler" Association="Self.FK_Urun_Ozellikleri_Urunler">
+      <End Role="Urunler" EntitySet="Urunler" />
+      <End Role="Urun_Ozellikleri" EntitySet="Urun_Ozellikleri" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

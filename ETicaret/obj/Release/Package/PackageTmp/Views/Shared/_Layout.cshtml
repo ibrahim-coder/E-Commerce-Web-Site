@@ -1,0 +1,218 @@
+﻿@{
+    int sepetCount = 0;
+    if (Session["KullaniciID"] != null)
+    {
+        int kullaniciId = (int)Session["KullaniciID"];
+        using (var db = new ETicaret.Models.ETicaretDbEntities())
+        {
+            sepetCount = db.Sepet_Urunleri
+                           .Where(x => x.kullanici_id == kullaniciId)
+                           .Sum(x => (int?)x.adet) ?? 0;
+        }
+    }
+}
+
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo3D</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="~/Resimler/LOGOyeni-fotor-bg-remover-20250917174320.png" type="image/x-icon" />
+    <link rel="stylesheet" href="@Url.Content("~/SatisSayfasi/layoutstili.css")" />
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        /* body'yi flex column yapıyoruz */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* İçerik alanı footer'ın altına itilecek şekilde esneyip yer kaplar */
+        .content-wrapper {
+            flex: 1 0 auto; /* büyür, footer'ı en alta iter */
+            padding-top: 30px; /* opsiyonel boşluk */
+            padding-bottom: 30px;
+        }
+
+        footer.site-footer {
+            margin-top: auto; /* en alta yapışır */
+            background: #222;
+            color: #fff;
+            padding: 18px 0;
+            text-align: center;
+        }
+
+        /* Eğer footer'ın veya başka bileşenin position:fixed/absolute gibi özellikleri varsa iptal et */
+        footer.site-footer {
+            position: static !important;
+            bottom: auto !important;
+            left: auto !important;
+            right: auto !important;
+        }
+    </style>
+</head>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand me-4" href="@Url.Action("Index","Home")">
+            <img src="~/Resimler/LOGOyeni-fotor-bg-remover-20250917174320.png" width="120" height="50" />
+        </a>
+
+        <!-- Menü butonu (hamburger) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Ana Sayfa</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Urunler","Home")">Ürünler</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Hakkimizda","Home")">Hakkımızda</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Iletisim","Home")">İletişim</a></li>
+            </ul>
+
+            <!-- Arama kutusu -->
+            <form class="d-flex mx-lg-3 my-2 my-lg-0" method="get" action="@Url.Action("Ara","Home")" style="width: 300px;">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control rounded-start-pill" placeholder="Ürün ara..." aria-label="Ürün ara">
+                    <button class="btn btn-primary rounded-end-pill" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sağ ikonlar -->
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                @if (Session["KullaniciID"] != null)
+                {
+                    var kullaniciId = Session["KullaniciID"];
+
+                    <!-- Kullanıcı giriş yaptıysa -->
+                    <!--<li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","Sepet", new { id = kullaniciId })">
+                            Sepet <i class="fas fa-shopping-cart"></i>
+                            <span id="sepetCount"
+                                  class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">
+                                @sepetCount
+                            </span>
+                        </a>
+                    </li>-->
+
+                    <!-- Hesap dropdown -->
+                    <!--<li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="hesapDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Hesap <i class="fas fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="hesapDropdown">
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("HesapDetay","Hesap", new { id = kullaniciId })">
+                                    👤 Hesap Bilgilerim
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("Siparislerim","Hesap", new { id = kullaniciId })">
+                                    📦 Siparişlerim
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("Adreslerim","Adres", new { id = kullaniciId })">
+                                    🏠 Adreslerim
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="@Url.Action("Cikis","Hesap")">
+                                    🚪 Çıkış Yap
+                                </a>
+                            </li>
+                        </ul>
+                    </li>-->
+                }
+                else
+                {
+                    <!-- Kullanıcı giriş yapmadıysa -->
+                    <!--<li class="nav-item">
+                        <a class="btn btn-outline-light me-2" href="@Url.Action("Giris","Hesap")">Giriş Yap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-warning" href="@Url.Action("Kayit","Hesap")">Kayıt Ol</a>
+                    </li>-->
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<body>
+
+    <!-- Sayfa içeriği -->
+    <main class="container-fluid mt-lg-4 pt-5">
+        @RenderBody()
+    </main>
+
+    <!-- jQuery önce yüklenmeli -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- jQuery UI sonra -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+    <!-- Bootstrap Bundle (içinde Popper var) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+$(document).on("click", ".sepeteEkleBtn", function (e) {
+    e.preventDefault();
+
+    var ozellikId = $(this).data("ozellik-id");
+    var imgSrc = $(this).data("img");
+    var cart = $("#sepetCount");
+
+    $.ajax({
+        url: '@Url.Action("SepeteEkle", "Sepet")',
+        type: 'POST',
+        data: { ozellikId: ozellikId },
+        success: function (res) {
+            if (res.success) {
+                // ✅ Sepet sayısını güncelle
+                $("#sepetCount").text(res.count);
+                cart.text(res.count);
+
+                // ✅ Sayı animasyonu
+                cart.fadeOut(100).fadeIn(300).css("transform", "scale(1.5)")
+                    .delay(300).queue(function(next){
+                        $(this).css("transform", "scale(1)");
+                        next();
+                    });
+
+                // ✅ Sepet içeriğini yenile (sayfa yenilemeden)
+                $("#sepetIcerik").load("/Sepet/SepetPartial", function () {
+                    $("#sepetContainer").show(); // gizli ise göster
+                });
+
+            } else if (res.message === "login-required") {
+                // Kullanıcı yoksa login modal aç
+                $("#loginModal").modal("show");
+            }
+        }
+    });
+});
+    </script>
+
+</body>
+
+</html>
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2025 Neo3D | Sosyal Medya: <a href="https://www.instagram.com/neo3dfilement?igsh=ZXRyaHVjajBqNDlh&utm_source=qr">Instagram</a></p>
+    </div>
+</footer>

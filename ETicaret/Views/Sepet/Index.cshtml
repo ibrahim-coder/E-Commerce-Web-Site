@@ -1,0 +1,120 @@
+﻿@model List<ETicaret.Models.Sepet_Urunleri>
+@{
+    ViewBag.Title = "Sepet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    decimal kdvOrani = 0.20M; // %20 KDV
+    decimal kargoUcreti = 50M; // sabit kargo ücreti
+
+    decimal toplamTutar = Model.Sum(x => x.Urun_Ozellikleri.Urunler.fiyat * x.adet);
+    decimal araToplam = toplamTutar / (1 + kdvOrani);
+    decimal kdvTutari = toplamTutar - araToplam;
+    decimal genelToplam = toplamTutar + kargoUcreti;
+}
+@if (!Model.Any())
+{
+    <div class="empty-cart">
+        <div class="empty-cart-box">
+            <div style="font-size:50px;">🛒</div>
+            <h4>Sepetinizde ürün yok</h4>
+            <a href="@Url.Action("Urunler","Home")" class="btn-start">Alışverişe Başla</a>
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="container mt-4">
+        <h3 class="mb-4">Sepetiniz</h3>
+        <div class="row">
+            <!-- Sol taraf - Sepetteki ürünler -->
+            <div class="col-md-8">
+
+
+                <table class="table table-striped text-center align-middle shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Resim</th>
+                            <th>Ürün</th>
+                            <th>Adet</th>
+                            <th>Renk</th>
+                            <th>Materyal</th>
+                            <th>Birim Fiyat</th>
+                            <th>Toplam</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td style="width:100px;">
+                                    <img src="@item.Urun_Ozellikleri.Urunler.resim_url" class="img-fluid rounded" alt="@item.Urun_Ozellikleri.Urunler.urun_ad" />
+                                </td>
+                                <td>@item.Urun_Ozellikleri.Urunler.urun_ad</td>
+                                <td>
+                                    @using (Html.BeginForm("AdetGuncelle", "Sepet", FormMethod.Post))
+                                    {
+                                        @Html.Hidden("id", item.sepet_id)
+                                        <div class="input-group input-group-sm" style="width:120px; margin:auto;">
+                                            <button type="submit" name="islem" value="azalt" class="btn btn-outline-secondary">-</button>
+                                            <input type="number" class="form-control text-center" value="@item.adet" readonly />
+                                            <button type="submit" name="islem" value="arttir" class="btn btn-outline-secondary">+</button>
+                                        </div>
+                                    }
+                                </td>
+                                <td>@item.Urun_Ozellikleri.renk</td>
+                                <td>@item.Urun_Ozellikleri.malzeme</td>
+                                <td>@item.Urun_Ozellikleri.Urunler.fiyat ₺</td>
+                                <td>@(item.Urun_Ozellikleri.Urunler.fiyat * item.adet) ₺</td>
+                                <td>
+                                    @using (Html.BeginForm("Sil", "Sepet", new { id = item.sepet_id }, FormMethod.Post))
+                                    {
+                                        <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+
+
+            </div>
+
+
+            <!-- Sağ taraf - Özet -->
+            @if (Model.Any())
+            {
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Sipariş Özeti</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Ara Toplam (KDV Hariç)</span>
+                                    <span>@araToplam.ToString("N2") ₺</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>KDV (%@(kdvOrani * 100))</span>
+                                    <span>@kdvTutari.ToString("N2") ₺</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Kargo</span>
+                                    <span>@kargoUcreti.ToString("N2") ₺</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between fw-bold">
+                                    <span>Genel Toplam</span>
+                                    <span>@genelToplam.ToString("N2") ₺</span>
+                                </li>
+                            </ul>
+                            <a href="@Url.Action("Odeme","Odeme")" class="btn btn-success w-100 mt-3">
+                                Satın Al
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

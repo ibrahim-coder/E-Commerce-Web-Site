@@ -1,0 +1,23 @@
+﻿@model IEnumerable<ETicaret.Models.Urunler>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>
+            <img src="@Url.Content(item.resim_url ?? "~/images/no-image.png")"
+                 alt="Ürün" class="img-thumbnail"
+                 style="width:80px;height:80px;object-fit:cover;" />
+        </td>
+        <td>@item.urun_ad</td>
+        <td>@(item.Kategoriler != null ? item.Kategoriler.ktgr_adi : "-")</td>
+        <td>@string.Format("{0:N2} ₺", item.fiyat)</td>
+        <td>
+            @(item.Urun_Ozellikleri != null ? item.Urun_Ozellikleri.Sum(x => x.stok_adet) : 0)
+        </td>
+        <td class="text-end">
+            <a href="@Url.Action("Create", "Urun_Ozellikleris", new { id = item.urun_id })" class="btn btn-sm btn-warning me-1">Özellik Ekle</a>
+            <a href="@Url.Action("Edit", "Urunlers", new { id = item.urun_id })" class="btn btn-sm btn-warning me-1">Düzenle</a>
+            <a href="@Url.Action("Index", "Urun_Ozellikleris", new { id = item.urun_id })" class="btn btn-sm btn-info me-1 text-white">Detay</a>
+            <a href="@Url.Action("Delete", "Urunlers", new { id = item.urun_id })" class="btn btn-sm btn-danger">Sil</a>
+        </td>
+    </tr>
+}

@@ -1,0 +1,56 @@
+﻿@model ETicaret.Models.Kategoriler
+
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4" style="max-width: 600px; margin:auto; border-radius: 12px;">
+        <h4 class="fw-semibold text-danger mb-3">Kategoriyi Sil</h4>
+        <p class="text-muted">Bu kategoriyi silmek istediğinize emin misiniz?</p>
+
+        <dl class="row">
+            <dt class="col-sm-3 fw-semibold">Kategori Adı:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.ktgr_adi)</dd>
+
+            <dt class="col-sm-3 fw-semibold">Açıklama:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.aciklama)</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @ViewBag.mesaj
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="@Url.Action("Index", "Kategorilers")" class="btn btn-outline-secondary">
+                    Geri Dön
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    Sil
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+        background-color: #fff;
+        border-radius: 12px;
+    }
+
+    .btn-danger {
+        font-weight: 500;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+</style>

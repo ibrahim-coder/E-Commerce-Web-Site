@@ -1,0 +1,120 @@
+﻿@using ETicaret.Models
+@model List<Sepet_Urunleri>
+
+<style>
+    .dropdown-cart {
+        width: 100%; /* sağ kolon genişliği kadar */
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        overflow: hidden;
+        background: #fff;
+    }
+
+        .dropdown-cart .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f1f1;
+            transition: background 0.2s;
+        }
+
+            .dropdown-cart .cart-item:hover {
+                background: #fafafa;
+            }
+
+        .dropdown-cart img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 10px;
+            border: 1px solid #eee;
+        }
+
+        .dropdown-cart .cart-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+            .dropdown-cart .cart-info .name {
+                font-weight: 600;
+                color: #333;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .dropdown-cart .cart-info small {
+                color: #777;
+            }
+
+        .dropdown-cart .cart-price {
+            text-align: right;
+            min-width: 80px;
+        }
+
+            .dropdown-cart .cart-price .price {
+                font-weight: 700;
+                color: #e63946;
+            }
+
+    .dropdown-cart-footer {
+        background: #f8f9fa;
+        padding: 12px 14px;
+    }
+
+        .dropdown-cart-footer .total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+            .dropdown-cart-footer .total span:last-child {
+                color: #e63946;
+                font-size: 1.05rem;
+            }
+
+        .dropdown-cart-footer .btn {
+            border-radius: 50px;
+            font-weight: 600;
+        }
+</style>
+
+<div class="dropdown-cart">
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center text-muted p-4">
+            <i class="bi bi-bag-x fs-2 d-block mb-2"></i>
+            Sepetiniz boş
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            var urun = item.Urun_Ozellikleri.Urunler;
+            <div class="cart-item">
+                <img src="@urun.resim_url" alt="@urun.urun_ad" />
+                <div class="cart-info">
+                    <div class="name">@urun.urun_ad</div>
+                    <small>x @item.adet</small>
+                </div>
+                <div class="cart-price">
+                    <div class="price">@((urun.fiyat * item.adet).ToString("N2")) ₺</div>
+                    <small>Adet: @item.adet</small>
+                </div>
+            </div>
+        }
+
+        <div class="dropdown-cart-footer">
+            <div class="total">
+                <span>Sepet Toplamı:</span>
+                <span>@Model.Sum(x => x.Urun_Ozellikleri.Urunler.fiyat * x.adet).ToString("N2") ₺</span>
+            </div>
+            <a href="@Url.Action("Index", "Sepet")" class="btn btn-danger w-100 py-2">
+                <i class="bi bi-bag-check me-2"></i>Sepete Git ve Ödeme Yap
+            </a>
+        </div>
+    }
+</div>

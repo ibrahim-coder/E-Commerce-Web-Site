@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="cc1b17ced5444a34b129d4d544f117f9" Name="Diagram1">
+        <EntityTypeShape EntityType="ETicaretDbModel.AdminGiris" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Adresler" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Faturalar" Width="1.5" PointX="7.5" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Kategoriler" Width="1.5" PointX="1.5" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Kullanicilar" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Odemeler" Width="1.5" PointX="7.5" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Sepet_Urunleri" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Siparisler" Width="1.5" PointX="5.25" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Urun_Ozellikleri" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Urunler" Width="1.5" PointX="0.75" PointY="8.875" IsExpanded="true" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Adresler__kullan__3A81B327" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Siparisle__fatur__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Siparisle__tesli__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Faturalar__sipar__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Urunler__kategor__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Sepet_Uru__kulla__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Siparisle__kulla__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK_Odemeler_Siparisler" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK_Urun_Ozellikleri_Urunler" ManuallyRouted="false" />
+        <AssociationConnector Association="ETicaretDbModel.FK_Sepet_Urunleri_Urun_Ozellikleri" />
+        <EntityTypeShape EntityType="ETicaretDbModel.Siparis_Urunleri" Width="1.5" PointX="7.5" PointY="10" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Siparis_U__ozell__3D2915A8" />
+        <AssociationConnector Association="ETicaretDbModel.FK__Siparis_U__sipar__3C34F16F" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

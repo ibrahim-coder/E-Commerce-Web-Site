@@ -1,0 +1,18 @@
+<div class="flex-grow-1 p-4">
+  <h2 class="mb-4">📈 Raporlama</h2>
+  <div class="row">
+    <div class="col-md-6"><canvas id="monthlyChart"></canvas></div>
+    <div class="col-md-6"><canvas id="yearlyChart"></canvas></div>
+  </div>
+</div>
+
+<script>
+new Chart(document.getElementById("monthlyChart"), {
+  type: 'bar',
+  data: { labels:["Ocak","Şubat","Mart"], datasets:[{label:'Aylık Gelir', data:[12000,15000,18000], backgroundColor:'green'}] }
+});
+new Chart(document.getElementById("yearlyChart"), {
+  type: 'pie',
+  data: { labels:["2023","2024","2025"], datasets:[{label:'Yıllık Gelir', data:[120000,180000,250000], backgroundColor:['red','orange','blue']}] }
+});
+</script>

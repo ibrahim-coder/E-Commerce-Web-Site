@@ -1,0 +1,74 @@
+﻿@model ETicaret.Models.Urunler
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Urunler</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.urun_ad)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.urun_ad)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.aciklama)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.aciklama)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.stok_kod)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.stok_kod)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.fiyat)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.fiyat)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.resim_url)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.resim_url)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.olusturulma_tarihi)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.olusturulma_tarihi)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Kategoriler.ktgr_adi)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Kategoriler.ktgr_adi)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.urun_id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

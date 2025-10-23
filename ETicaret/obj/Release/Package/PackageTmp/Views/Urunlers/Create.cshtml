@@ -1,0 +1,110 @@
+﻿@model ETicaret.Models.Urunler
+
+@{
+    ViewBag.Title = "Yeni Ürün Ekle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 12px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-semibold text-dark mb-0">Yeni Ürün Ekle</h4>
+            <a href="@Url.Action("Urunler", "Admin")" class="btn btn-secondary">
+                ← Geri Dön
+            </a>
+        </div>
+
+        @using (Html.BeginForm("Create", "Urunlers", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.urun_ad, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(model => model.urun_ad, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.urun_ad, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.aciklama, new { @class = "form-label fw-semibold" })
+                @Html.TextAreaFor(model => model.aciklama, new { @class = "form-control", rows = 3 })
+                @Html.ValidationMessageFor(model => model.aciklama, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(model => model.stok_kod, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(model => model.stok_kod, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.stok_kod, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.kategori_id, "Kategori", new { @class = "form-label fw-semibold" })
+                @Html.DropDownList("kategori_id", null, new { @class = "form-select" })
+                @Html.ValidationMessageFor(model => model.kategori_id, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(model => model.fiyat, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(model => model.fiyat, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.fiyat, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(model => model.olusturulma_tarihi, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(model => model.olusturulma_tarihi,
+                        new
+                            {
+                                @class = "form-control",
+                            type = "date",
+                            @Value = DateTime.Now.ToString("yyyy-MM-dd"),
+                            @readonly = "readonly"
+                        })
+                    @Html.ValidationMessageFor(model => model.olusturulma_tarihi, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.resim_url, new { @class = "form-label fw-semibold" })
+                <input type="file" name="resim_url" class="form-control" />
+                @Html.ValidationMessageFor(model => model.resim_url, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="text-danger mb-3">
+                @ViewBag.mesaj
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary px-4">Kaydet</button>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .btn-primary {
+        background-color: #556cd6;
+        border: none;
+        font-weight: 500;
+    }
+
+        .btn-primary:hover {
+            background-color: #4054b2;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+
+        .btn-secondary:hover {
+            background-color: #565e64;
+        }
+</style>

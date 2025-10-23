@@ -1,0 +1,91 @@
+﻿@model IEnumerable<ETicaret.Models.Urunler>
+
+@{
+    ViewBag.Title = "Ürün Yönetimi";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 12px;">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-semibold text-dark mb-0">📦 Ürün Yönetimi</h4>
+            <div>
+                <a href="@Url.Action("Create","Urunlers")" class="btn btn-primary me-2">
+                    <i class="bi bi-plus"></i> Yeni Ürün Ekle
+                </a>
+                <a href="@Url.Action("Index","Kategorilers")" class="btn btn-success">
+                    <i class="bi bi-tags"></i> Kategoriler
+                </a>
+            </div>
+        </div>
+
+        <!-- 🔍 Filtre -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input type="text" id="searchBox" class="form-control" placeholder="Ürün adı ara...">
+            </div>
+            <div class="col-md-4">
+                @Html.DropDownList("kategoriSelect",
+                    new SelectList(ViewBag.Kategoriler, "ktgr_id", "ktgr_adi"),
+                    "Kategori Seç",
+                    new { @class = "form-select" })
+            </div>
+            <div class="col-md-2">
+                <button id="clearFilter" class="btn btn-secondary w-100">
+                    Temizle
+                </button>
+            </div>
+
+        </div>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Resim</th>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Stok</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody id="urunTableBody">
+                @Html.Partial("_UrunListPartial", Model)
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(function () {
+        function filtrele() {
+            var search = $("#searchBox").val();
+            var kategoriId = $("#kategoriSelect").val();
+
+            $.get('@Url.Action("Filtrele", "Admin")',
+                  { search: search, kategoriId: kategoriId })
+                .done(function (data) {
+                    $("#urunTableBody").html(data);
+                })
+                .fail(function () {
+                    alert("Liste yüklenirken hata oluştu!");
+                });
+        }
+
+        $("#kategoriSelect").on("change", filtrele);
+
+        var typingTimer;
+        $("#searchBox").on("keyup", function () {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(filtrele, 400);
+        });
+
+        $("#clearFilter").on("click", function () {
+            $("#searchBox").val("");
+            $("#kategoriSelect").val("");
+            filtrele();
+        });
+    });
+</script>

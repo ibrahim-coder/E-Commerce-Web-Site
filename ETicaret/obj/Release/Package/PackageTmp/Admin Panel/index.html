@@ -1,0 +1,26 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <?php include "sidebar.html"; ?> <!-- PHP kullanıyorsan böyle çekebilirsin -->
+
+  <!-- Main Content -->
+  <div class="flex-grow-1 p-4">
+    <h2 class="mb-4">📊 Dashboard</h2>
+    <div class="row text-center">
+      <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Satış</h5><h3>₺125,000</h3></div></div>
+      <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Sipariş</h5><h3>845</h3></div></div>
+      <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Toplam Müşteri</h5><h3>320</h3></div></div>
+      <div class="col-md-3"><div class="card shadow-sm p-3"><h5>Stokta Ürün</h5><h3>560</h3></div></div>
+    </div>
+    <canvas id="salesChart" class="mt-4"></canvas>
+  </div>
+</div>
+
+<script>
+new Chart(document.getElementById("salesChart"), {
+  type: 'line',
+  data: {
+    labels: ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran"],
+    datasets: [{ label:'Aylık Satış (₺)', data:[12000,15000,10000,18000,22000,25000], borderColor:'blue', fill:false }]
+  }
+});
+</script>

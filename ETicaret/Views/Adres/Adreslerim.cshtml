@@ -1,0 +1,55 @@
+﻿@model List<ETicaret.Models.Adresler>
+@{
+    ViewBag.Title = "Adreslerim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">Adreslerim</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            📭 Henüz kayıtlı adresiniz yok.
+        </div>
+        <a href="@Url.Action("AdresEkle", "Adres")" class="btn btn-primary">
+            ➕ Adres Ekle
+        </a>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var adres in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@adres.baslik</h5>
+                            <p class="card-text mb-1"><strong>Adres 1:</strong> @adres.adres_satir1</p>
+                            <p class="card-text mb-1"><strong>Adres 2:</strong> @adres.adres_satir2</p>
+                            <p class="card-text mb-1"><strong>Şehir / İlçe:</strong> @adres.sehir / @adres.ilce</p>
+                            <p class="card-text mb-1"><strong>Posta Kodu:</strong> @adres.posta_kodu</p>
+                            <p class="card-text mb-1"><strong>Ülke:</strong> @adres.ulke</p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a href="@Url.Action("AdresDuzenle", "Adres", new { id = adres.id })" class="btn btn-sm btn-warning">
+                                ✏️ Düzenle
+                            </a>
+                            @using (Html.BeginForm("AdresSil", "Adres", FormMethod.Post, new { onsubmit = "return confirm('Adres silinecek! Onaylıyor musunuz?');" }))
+                            {
+                                @Html.Hidden("id", adres.id)
+                                <button type="submit" class="btn btn-sm btn-danger">🗑 Sil</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mt-4">
+            <a href="@Url.Action("AdresEkle", "Adres")" class="btn btn-success">
+                ➕ Yeni Adres Ekle
+            </a>
+        </div>
+    }
+</div>

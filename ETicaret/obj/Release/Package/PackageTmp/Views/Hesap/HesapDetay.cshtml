@@ -1,0 +1,71 @@
+﻿@model ETicaret.Models.Kullanicilar
+@{
+    ViewBag.Title = "Hesap Ayrıntıları";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5" style="background:#f8f9fa; min-height:80vh;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white py-3 rounded-top-4">
+                    <h3 class="mb-0">👤 Hesap Ayrıntıları</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold d-flex align-items-center">
+                            <i class="bi bi-person-fill me-2 text-primary"></i> Ad
+                        </div>
+                        <div class="col-sm-8">@Model.ad</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold d-flex align-items-center">
+                            <i class="bi bi-person-badge-fill me-2 text-primary"></i> Soyad
+                        </div>
+                        <div class="col-sm-8">@Model.soyad</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold d-flex align-items-center">
+                            <i class="bi bi-envelope-fill me-2 text-primary"></i> E-posta
+                        </div>
+                        <div class="col-sm-8">@Model.eposta</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold d-flex align-items-center">
+                            <i class="bi bi-telephone-fill me-2 text-primary"></i> Telefon
+                        </div>
+                        <div class="col-sm-8">@Model.telefon</div>
+                    </div>
+
+                    <div class="row mb-5">
+                        <div class="col-sm-4 fw-bold d-flex align-items-center">
+                            <i class="bi bi-calendar-check-fill me-2 text-primary"></i> Kayıt Tarihi
+                        </div>
+                        <div class="col-sm-8">
+                            @(Model.olusturma_tarihi.HasValue
+                                ? Model.olusturma_tarihi.Value.ToString("dd.MM.yyyy")
+                                : "-")
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <a href="@Url.Action("EmailDegistir","Hesap", new { id = Model.kul_id })" class="btn btn-info text-white px-4">
+                            📧 E-posta Değiştir
+                        </a>
+                        <a href="@Url.Action("SifreDegistir","Hesap", new { id = Model.kul_id })" class="btn btn-danger px-4">
+                            🔑 Şifre Değiştir
+                        </a>
+                        <a href="@Url.Action("Index","Home")" class="btn btn-secondary px-4">
+                            ⬅️ Geri
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

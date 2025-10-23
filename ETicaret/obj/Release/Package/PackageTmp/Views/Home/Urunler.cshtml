@@ -1,0 +1,137 @@
+﻿@model List<ETicaret.Models.Urun_Ozellikleri>
+
+@{
+    ViewBag.Title = "Ürünler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid my-4">
+    <div class="row">
+        <!-- Sol taraf filtre -->
+        <div class="col-md-2">
+            <div class="p-3 border rounded shadow-sm bg-light" style="position: sticky; top: 20px;">
+                <h4 class="text-center mb-4">Filtrele</h4>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="ktgrSecim">Kategori</label>
+                    <select id="ktgrSecim" class="form-select">
+                        <option value="">Kategori Seçiniz</option>
+                        @foreach (var kategori in Model.Select(x => x.Urunler.Kategoriler.ktgr_adi).Distinct())
+                        {
+                            <option value="@kategori">@kategori</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Fiyat Aralığı</label>
+                    <div class="input-group">
+                        <input type="number" id="minFiyat" class="form-control" placeholder="Min ₺">
+                        <span class="input-group-text">-</span>
+                        <input type="number" id="maxFiyat" class="form-control" placeholder="Max ₺">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="renkSecim">Renk</label>
+                    <select id="renkSecim" class="form-select">
+                        <option value="">Renk Seçiniz</option>
+                        @foreach (var renk in Model.Select(x => x.renk).Distinct())
+                        {
+                            <option value="@renk">@renk</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="malzemeSecim">Malzeme</label>
+                    <select id="malzemeSecim" class="form-select">
+                        <option value="">Malzeme Seçiniz</option>
+                        @foreach (var malzeme in Model.Select(x => x.malzeme).Distinct())
+                        {
+                            <option value="@malzeme">@malzeme</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orta kısım ürünler -->
+        <div class="col-md-8">
+            <!-- Başlık + sıralama -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-0">Ürünler</h5>
+                    <small class="text-muted" id="urunSayisi">@Model.Count ürün bulundu</small>
+                </div>
+                <select class="form-select w-auto" id="sirala">
+                    <option value="">Sırala</option>
+                    <option value="fiyatArtan">Fiyat: Düşükten Yükseğe</option>
+                    <option value="fiyatAzalan">Fiyat: Yüksekten Düşüğe</option>
+                    <option value="yeni">En Yeni</option>
+                </select>
+            </div>
+
+            <!-- Ürün listesi -->
+            <div id="urunlerContainer">
+                @Html.Partial("_UrunListe", Model)
+            </div>
+        </div>
+
+        <!-- Sağ taraf sepet -->
+        <div class="col-md-2">
+            @*@if (Session["KullaniciID"] != null)
+            {
+                <div id="sepetContainer">
+                    <div class="p-3 border rounded shadow-sm bg-light" style="position: sticky; top: 20px;">
+                        <h4 class="text-center mb-3">🛒 Sepetim</h4>
+                        <div id="sepetIcerik">
+                            @Html.Action("SepetPartial", "Sepet")
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {*@
+            <div class="alert alert-info text-center">
+                Sepet özelliği Şuanda Kullanılamaz.<a href="https://www.shopier.com/neo3dfilement">Shopier mağzasına gidiniz.</a>
+                +905074206086 Bu numaradan WhatsApp üzerinden sipariş verebilirsiniz.
+            </div>
+            @*}*@
+        </div>
+    </div>
+</div>
+
+
+<!-- jQuery bir kez ekleyin (layoutunuzda zaten ekliyse burayı kaldırın) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+   $(function () {
+        var debounceT;
+        var url = '@Url.Action("Filtrele", "Home")';
+
+        function filtrele() {
+            var data = {
+                kategori: $("#ktgrSecim").val(),
+                minFiyat: $("#minFiyat").val(),
+                maxFiyat: $("#maxFiyat").val(),
+                renk: $("#renkSecim").val(),
+                malzeme: $("#malzemeSecim").val(),
+                sirala: $("#sirala").val()
+            };
+
+            $.get(url, data)
+                .done(function (result) {
+                    $("#urunlerContainer").html(result);
+                });
+        }
+
+        $(document).on("change keyup", "#ktgrSecim, #minFiyat, #maxFiyat, #renkSecim, #malzemeSecim, #sirala", function () {
+            clearTimeout(debounceT);
+            debounceT = setTimeout(filtrele, 250);
+        });
+
+       
+    });
+</script>

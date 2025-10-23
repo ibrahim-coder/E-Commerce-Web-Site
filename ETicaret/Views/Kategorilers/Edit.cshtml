@@ -1,0 +1,72 @@
+﻿@model ETicaret.Models.Kategoriler
+
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4" style="max-width: 1600px; margin:auto; border-radius: 12px;">
+        <h4 class="fw-semibold text-dark mb-4">Kategori Düzenle</h4>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.ktgr_id)
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <div class="mb-3">
+                <h6>Kategori Adı</h6>
+                @Html.EditorFor(model => model.ktgr_adi, new { htmlAttributes = new { @class = "form-control", placeholder = "Kategori adı girin" } })
+                @Html.ValidationMessageFor(model => model.ktgr_adi, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                <h6>Açıklama</h6>
+                @Html.TextAreaFor(model => model.aciklama, new { @class = "form-control", rows = "4", placeholder = "Açıklama girin" })
+                @Html.ValidationMessageFor(model => model.aciklama, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="text-danger">
+                @ViewBag.Mesaj
+            </div>
+
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="@Url.Action("Index", "Kategorilers")" class="btn btn-outline-secondary">
+                    Geri Dön
+                </a>
+                <button type="submit" class="btn btn-success">
+                    Kaydet
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+        background-color: #fff;
+        border-radius: 12px;
+    }
+
+    .btn-primary {
+        background-color: #556cd6;
+        border: none;
+        font-weight: 500;
+    }
+
+        .btn-primary:hover {
+            background-color: #4054b2;
+        }
+
+    .btn-outline-secondary {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+</style>

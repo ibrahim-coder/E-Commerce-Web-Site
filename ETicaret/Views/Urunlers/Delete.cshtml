@@ -1,0 +1,69 @@
+﻿@model ETicaret.Models.Urunler
+
+@{
+    ViewBag.Title = "Ürün Sil";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4" style="border-radius: 12px; max-width: 700px; margin:auto;">
+        <h3 class="text-center text-danger mb-4">⚠️ Ürünü Silmek Üzeresiniz</h3>
+        <p class="text-center text-muted">Bu ürünü silmek istediğinizden emin misiniz?</p>
+
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <td>@Html.DisplayFor(model => model.urun_ad)</td>
+                </tr>
+                <tr>
+                    <th>Açıklama</th>
+                    <td>@Html.DisplayFor(model => model.aciklama)</td>
+                </tr>
+                <tr>
+                    <th>Stok Kodu</th>
+                    <td>@Html.DisplayFor(model => model.stok_kod)</td>
+                </tr>
+                <tr>
+                    <th>Fiyat</th>
+                    <td>@Html.DisplayFor(model => model.fiyat) ₺</td>
+                </tr>
+                <tr>
+                    <th>Resim</th>
+                    <td>
+                        <img src="@Model.resim_url" alt="Ürün Resmi" class="img-thumbnail" style="width:100px; height:100px; object-fit:cover;" />
+                    </td>
+                </tr>
+                <tr>
+                    <th>Oluşturulma Tarihi</th>
+                    <td>@Html.DisplayFor(model => model.olusturulma_tarihi)</td>
+                </tr>
+                <tr>
+                    <th>Kategori</th>
+                    <td>@Html.DisplayFor(model => model.Kategoriler.ktgr_adi)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="d-flex justify-content-between mt-4">
+                <a href="@Url.Action("Urunler", "Admin")" class="btn btn-secondary">⬅️ Geri Dön</a>
+                <input type="submit" value="❌ Sil" class="btn btn-danger" />
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .table th {
+        width: 200px;
+        background: #f8f9fa;
+    }
+</style>

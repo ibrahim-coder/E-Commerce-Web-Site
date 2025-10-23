@@ -1,0 +1,76 @@
+﻿@model IEnumerable<ETicaret.Models.Kategoriler>
+
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 12px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-semibold text-dark mb-0">Kategoriler</h4>
+            <div>
+                <a href="@Url.Action("Urunler", "Admin")" class="btn btn-outline-secondary me-2">
+                    ← Geri Dön
+                </a>
+                <a href="@Url.Action("Create", "Kategorilers")" class="btn btn-success">
+                    + Yeni Kategori
+                </a>
+            </div>
+        </div>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Kategori Adı</th>
+                    <th>Açıklama</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.ktgr_adi)</td>
+                        <td>@Html.DisplayFor(modelItem => item.aciklama)</td>
+                        <td class="text-end">
+                            <a href="@Url.Action("Edit", "Kategorilers", new { id = item.ktgr_id })" class="btn btn-sm btn-warning me-1">Düzenle</a>
+                            <a href="@Url.Action("Delete", "Kategorilers", new { id = item.ktgr_id })" class="btn btn-sm btn-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .btn-primary {
+        background-color: #556cd6;
+        border: none;
+        font-weight: 500;
+    }
+
+        .btn-primary:hover {
+            background-color: #4054b2;
+        }
+
+    .btn-outline-secondary {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    .table thead {
+        font-weight: 600;
+    }
+
+    .btn-sm {
+        padding: 4px 10px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+</style>

@@ -1,0 +1,340 @@
+﻿
+@model ETicaret.Models.Kullanicilar
+@{
+    ViewBag.Title = "Kullanıcı Kaydı";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" href="~/Resimler/LOGOyeni-fotor-bg-remover-20250917174320.png" type="image/x-icon" />
+</head>
+<body class="bg-light">
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-3">Kayıt Ol</h3>
+                    <p class="text-muted text-center mb-4">Yeni bir hesap oluşturun</p>
+
+                    @using (Html.BeginForm("Kayit", "Hesap", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label">Ad</label>
+                            @Html.TextBoxFor(x => x.ad, new { @class = "form-control" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Soyad</label>
+                            @Html.TextBoxFor(x => x.soyad, new { @class = "form-control" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            @Html.TextBoxFor(x => x.eposta, new { @class = "form-control", type = "email" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Telefon Numarası</label>
+                            @Html.TextBoxFor(x => x.telefon, new { @class = "form-control", type = "tel", placeholder = "05xx xxx xx xx" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            @Html.PasswordFor(x => x.parola, new { @class = "form-control", id = "parola" })
+
+                            <ul class="list-unstyled mt-2" id="pwRules">
+                                <li id="ruleLength" class="text-danger">❌ En az 8 karakter</li>
+                                <li id="ruleLower" class="text-danger">❌ En az 1 küçük harf</li>
+                                <li id="ruleUpper" class="text-danger">❌ En az 1 büyük harf</li>
+                                <li id="ruleNumber" class="text-danger">❌ En az 1 rakam</li>
+                                <li id="ruleSpecial" class="text-danger">❌ En az 1 özel karakter (!#$%^&*)</li>
+                            </ul>
+                        </div>
+                        @Html.HiddenFor(x => x.olusturma_tarihi)
+                        <div class="mb-3">
+                            <label class="form-label">Şifre Tekrar</label>
+                            <input type="password" class="form-control" id="confirmPassword" />
+                            <small id="pwError" class="text-danger" style="display:none;">❌ Şifreler eşleşmiyor!</small>
+                            <small id="pwSuccess" class="text-success" style="display:none;">✅ Şifreler eşleşti</small>
+                        </div>
+                        @ViewBag.Mesaj
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary px-5 py-2">
+                                Kayıt Ol
+                            </button>
+                        </div>
+                        <!-- Kayıt formunda (formunuzun içinde uygun yere) -->
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="kvkkCheck" />
+                            <label class="form-check-label" for="kvkkCheck">
+                                Kişisel verileriniz aşağıdaki
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#aydinlatmaModal">Aydınlatma Metni</a>,
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#gizlilikModal">Gizlilik Politikası</a>
+                                ve <a href="#" data-bs-toggle="modal" data-bs-target="#uyelikModal">Üyelik Sözleşmesi</a> kapsamında
+                                işlendiğini ve bu belgeleri okuduğunuzu, kabul ettiğinizi onaylıyorum.
+                            </label>
+                        </div>
+                    }
+
+                    <hr />
+                    <p class="text-center mb-0">
+                        Zaten hesabınız var mı?
+                        <a href="@Url.Action("Giris","Hesap")">Giriş Yap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- MODALLAR --- -->
+    <!-- ÜYELİK SÖZLEŞMESİ -->
+    <div class="modal fade" id="uyelikModal" tabindex="-1" aria-labelledby="uyelikModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uyelikModalLabel">Üyelik Sözleşmesi - NEO3D</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6;">
+                    <h6>1. Taraflar</h6>
+                    <p>
+                        a) www.Neo3Dfilement.com internet sitesinin faaliyetlerini yürüten NEO3D Yazılım ve Ticaret Ltd. Şti. (bundan sonra “SATICI”),
+                        b) www.Neo3Dfilement.com adresine üye olan gerçek kişi internet kullanıcısı (bundan sonra “ÜYE”).
+                    </p>
+
+                    <h6>2. Sözleşmenin Konusu</h6>
+                    <p>
+                        İşbu Sözleşme, ÜYE’nin Site üzerinden sunulan hizmetlerden faydalanma şartlarını, tarafların hak ve yükümlülüklerini düzenler.
+                    </p>
+
+                    <h6>3. Tarafların Hak ve Yükümlülükleri</h6>
+                    <p>3.1. ÜYE, üyelik sırasında verdiği bilgilerin doğru ve güncel olduğunu beyan eder; aksi halde doğacak zararlar münhasıran ÜYE’ye aittir.</p>
+                    <p>3.2. ÜYE, kullanıcı adı ve şifresinin gizliliğinden sorumludur; şifreyi üçüncü kişilerle paylaşamaz.</p>
+                    <p>3.3. ÜYE, Site’yi hukuka uygun amaçlarla kullanacağını, kamu düzenini bozucu davranışlarda bulunmayacağını kabul eder.</p>
+                    <p>3.4. ÜYE’nin Site üzerinde paylaştığı içeriklerden münhasıran ÜYE sorumludur; SATICI bu içeriklerin hukuka aykırılığından sorumlu tutulamaz.</p>
+                    <p>3.5. SATICI, Site ve hizmetlerin sürekliliğini sağlayacak makul teknik ve idari tedbirleri almakla beraber, ÜYE’nin cihaz ve verilerinde oluşabilecek her türlü zarardan doğrudan sorumlu tutulamaz.</p>
+                    <p>3.6. SATICI, ÜYE’nin üyeliğini veya erişimini ihlal tespiti halinde tek taraflı olarak durdurma veya sonlandırma hakkına sahiptir.</p>
+                    <p>3.7. ÜYE, SATICI tarafından kendisine gönderilecek ticari duyurular, kampanya bildirimleri ve bilgilendirme mesajları için onay verdiğini beyan eder; aksi talebi SATICI’ya bildirebilir.</p>
+
+                    <h6>4. Kişisel Verilerin Korunması</h6>
+                    <p>
+                        ÜYE’nin kişisel verileri, 6698 sayılı KVKK ve ilgili mevzuata uygun olarak işlenecek, saklanacak ve gerektiğinde paylaşılacaktır.
+                        ÜYE, üyelikle birlikte Gizlilik Politikası ve Aydınlatma Metni’nde belirtilen kapsamı kabul eder.
+                    </p>
+
+                    <h6>5. Fesih</h6>
+                    <p>
+                        ÜYE dilediği zaman üyeliğini sonlandırabilir. SATICI, ÜYE’nin Sözleşme hükümlerini ihlal etmesi halinde üyeliği tek taraflı olarak sonlandırabilir.
+                    </p>
+
+                    <h6>6. İhtilafların Halli</h6>
+                    <p>
+                        İşbu Sözleşme’den doğabilecek ihtilaflarda Türkiye Cumhuriyeti kanunları uygulanır; yetkili mahkeme İstanbul (Merkez) mahkemeleri ve icra daireleridir.
+                    </p>
+
+                    <h6>7. Yürürlük</h6>
+                    <p>
+                        ÜYE, elektronik ortamda kayıt işlemini tamamlayarak bu Sözleşme’yi okuduğunu, anladığını ve kabul ettiğini beyan eder.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GİZLİLİK POLİTİKASI -->
+    <div class="modal fade" id="gizlilikModal" tabindex="-1" aria-labelledby="gizlilikModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="gizlilikModalLabel">Gizlilik Politikası - NEO3D</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6;">
+                    <p>
+                        NEO3D olarak kişisel verilerinizin gizliliğini önemsiyoruz. Bu Gizlilik Politikası; hangi verileri topladığımızı,
+                        bu verileri nasıl kullandığımızı ve hangi hallerde üçüncü taraflarla paylaşabileceğimizi açıklar.
+                    </p>
+
+                    <h6>Toplanan Veriler</h6>
+                    <p>
+                        Üyelik ve sipariş süreçleri kapsamında; ad-soyad, e-posta, telefon, fatura ve teslimat adresi, sipariş bilgileri ve
+                        ödeme işlemlerine ilişkin veriler toplanır.
+                    </p>
+
+                    <h6>Kullanım Amaçları</h6>
+                    <p>
+                        Toplanan veriler siparişlerin işlenmesi, fatura kesimi, teslimat organizasyonu, müşteri desteği ve kanuni yükümlülüklerin
+                        yerine getirilmesi amacıyla kullanılacaktır.
+                    </p>
+
+                    <h6>Veri Paylaşımı</h6>
+                    <p>
+                        Veriler, hizmet sağlamak için gerekli hallerde lojistik iş ortakları, ödeme sağlayıcıları ve yasal merciler ile paylaşılabilir.
+                        Bu paylaşım dışında veriler ticari amaçla üçüncü taraflara satılmaz.
+                    </p>
+
+                    <h6>Veri Güvenliği</h6>
+                    <p>
+                        Kişisel verileriniz güvenli sunucularda saklanır; yetkisiz erişime karşı teknik ve idari tedbirler uygulanmaktadır.
+                    </p>
+
+                    <h6>Haklarınız</h6>
+                    <p>
+                        KVKK kapsamında; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme,
+                        verilerin düzeltilmesini, silinmesini veya işlenmeye itiraz etme haklarına sahipsiniz.
+                    </p>
+
+                    <p>
+                        İletişim: <strong>neo3dfilement@gmail.com</strong>
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AYDINLATMA METNİ -->
+    <div class="modal fade" id="aydinlatmaModal" tabindex="-1" aria-labelledby="aydinlatmaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="aydinlatmaModalLabel">Aydınlatma Metni - NEO3D</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6;">
+                    <p>
+                        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında; Neo3D olarak kişisel verileriniz işbu metinde belirtilen amaçlarla işlenmektedir.
+                    </p>
+
+                    <h6>Veri Sorumlusu</h6>
+                    <p>NEO3D Yazılım ve Ticaret Ltd. Şti.</p>
+
+                    <h6>İşlenen Kişisel Veriler</h6>
+                    <p>Ad, soyad, e-posta, telefon, adres, sipariş ve ödeme bilgileri gibi üyelik ve sipariş süreçleri için gerekli veriler.</p>
+
+                    <h6>İşlenme Amaçları</h6>
+                    <p>
+                        Üyelik oluşturma, siparişlerin işlenmesi ve teslimatı, müşteri hizmetleri, fatura işlemleri, kampanya ve hizmet iyileştirme amaçları.
+                    </p>
+
+                    <h6>Hukuki Dayanak</h6>
+                    <p>KVKK ve ilgili ikincil düzenlemeler, ticari işlemlerin gerektirdiği mevzuat hükümleri.</p>
+
+                    <h6>Haklarınız</h6>
+                    <p>
+                        KVKK 11. madde uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme,
+                        verilerin düzeltilmesini veya silinmesini isteme gibi haklara sahipsiniz.
+                    </p>
+
+                    <p>
+                        Başvuru: <strong>neo3dfilement@gmail.com</strong>
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+
+</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+        let kvkk = document.getElementById("kvkkCheck");
+        if (!kvkk.checked) {
+            e.preventDefault();
+            alert("Kayıt olmak için Üyelik Sözleşmesi ve Gizlilik Politikası’nı kabul etmelisiniz.");
+        }
+    });
+    let pw = document.getElementById("parola");
+    let cpw = document.getElementById("confirmPassword");
+    let errorMsg = document.getElementById("pwError");
+    let successMsg = document.getElementById("pwSuccess");
+
+    // Kurallar elementleri
+    let ruleLength = document.getElementById("ruleLength");
+    let ruleLower = document.getElementById("ruleLower");
+    let ruleUpper = document.getElementById("ruleUpper");
+    let ruleNumber = document.getElementById("ruleNumber");
+    let ruleSpecial = document.getElementById("ruleSpecial");
+
+    function validatePasswordStrength(password) {
+        const minLength = /.{8,}/;
+        const lowerCase = /[a-z]/;
+        const upperCase = /[A-Z]/;
+        const number = /[0-9]/;
+        const specialChar = /[!#$%^&*(),.?":{}|<>]/;
+
+        // Her kural için canlı tik/çarpı
+        ruleLength.textContent = (minLength.test(password) ? "✅" : "❌") + " En az 8 karakter";
+        ruleLength.className = minLength.test(password) ? "text-success" : "text-danger";
+
+        ruleLower.textContent = (lowerCase.test(password) ? "✅" : "❌") + " En az 1 küçük harf";
+        ruleLower.className = lowerCase.test(password) ? "text-success" : "text-danger";
+
+        ruleUpper.textContent = (upperCase.test(password) ? "✅" : "❌") + " En az 1 büyük harf";
+        ruleUpper.className = upperCase.test(password) ? "text-success" : "text-danger";
+
+        ruleNumber.textContent = (number.test(password) ? "✅" : "❌") + " En az 1 rakam";
+        ruleNumber.className = number.test(password) ? "text-success" : "text-danger";
+
+        ruleSpecial.textContent = (specialChar.test(password) ? "✅" : "❌") + " En az 1 özel karakter (!#$%^&*)";
+        ruleSpecial.className = specialChar.test(password) ? "text-success" : "text-danger";
+
+        return (
+            minLength.test(password) &&
+            lowerCase.test(password) &&
+            upperCase.test(password) &&
+            number.test(password) &&
+            specialChar.test(password)
+        );
+    }
+
+    function checkPasswords() {
+        if (pw.value.length > 0 && cpw.value.length > 0) {
+            if (pw.value === cpw.value) {
+                errorMsg.style.display = "none";
+                successMsg.style.display = "block";
+            } else {
+                errorMsg.style.display = "block";
+                successMsg.style.display = "none";
+            }
+        } else {
+            errorMsg.style.display = "none";
+            successMsg.style.display = "none";
+        }
+    }
+
+    pw.addEventListener("keyup", function () {
+        validatePasswordStrength(pw.value);
+        checkPasswords();
+    });
+    cpw.addEventListener("keyup", checkPasswords);
+
+    document.querySelector("form").addEventListener("submit", function (e) {
+        if (!validatePasswordStrength(pw.value)) {
+            e.preventDefault();
+            alert("Şifreniz güvenlik kriterlerini karşılamıyor!");
+            return;
+        }
+
+        if (pw.value !== cpw.value) {
+            e.preventDefault();
+            errorMsg.style.display = "block";
+            successMsg.style.display = "none";
+        }
+    });
+</script>
